@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Калькулятор</title>
+</head>
+<body>
+
+    <input type="number" id="a" placeholder="Введите число a">
+
+    <select id="operation">
+        <option value="+">Сложение (+)</option>
+        <option value="-">Вычитание (-)</option>
+        <option value="*">Умножение (*)</option>
+        <option value="/">Деление (/)</option>
+    </select>
+
+    <input type="number" id="b" placeholder="Введите число b">
+
+    <button onclick="calculate()">Вычислить</button>
+
+    <p id="result"></p>
+
+    <script>
+        function calculate() {
+            let a = Number(document.getElementById("a").value);
+            let b = Number(document.getElementById("b").value);
+            let op = document.getElementById("operation").value;
+
+            let result;
+
+            switch (op) {
+                case "+":
+                    result = a + b;
+                    break;
+
+                case "-":
+                    result = a - b;
+                    break;
+
+                case "*":
+                    result = a * b;
+                    break;
+
+                case "/":
+                    result = a / b;
+                    break;
+            }
+
+            document.getElementById("result").innerHTML =
+                a + op + b + "=" + result;
+        }
+    </script>
+
+</body>
+</html>
